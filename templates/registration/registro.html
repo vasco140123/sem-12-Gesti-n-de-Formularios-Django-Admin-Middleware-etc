@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro — Tienda Online{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">📝</div>
+        <h1>Registro de Usuario</h1>
+        <p style="color: var(--color-text-secondary);">Crea una cuenta para comenzar a gestionar productos</p>
+    </div>
+
+    <form method="POST" action="{% url 'productos:registro' %}">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn btn-success" style="width: 100%; justify-content: center; margin-top: 1.5rem;">
+            Registrarse
+        </button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--color-text-secondary);">
+        ¿Ya tienes una cuenta? <a href="{% url 'login' %}" style="color: var(--color-primary-light);">Inicia sesión aquí</a>
+    </div>
+</div>
+{% endblock %}

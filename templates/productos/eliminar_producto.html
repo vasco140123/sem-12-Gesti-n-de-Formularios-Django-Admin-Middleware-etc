@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar: {{ producto.nombre }} — Tienda Online{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h1>🗑️ Eliminar Producto</h1>
+
+    <div class="card" style="animation: none; border-color: var(--color-danger);">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+            <h2>¿Estás seguro?</h2>
+            <p class="card-text">Esta acción eliminará permanentemente el producto:</p>
+        </div>
+
+        <div style="background: var(--color-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <p><strong>{{ producto.nombre }}</strong></p>
+            <p style="color: var(--color-text-secondary);">{{ producto.categoria.nombre }} — S/. {{ producto.precio }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="btn-group" style="justify-content: center;">
+                <button type="submit" class="btn btn-danger">🗑️ Sí, eliminar</button>
+                <a href="{% url 'productos:detalle' producto.pk %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

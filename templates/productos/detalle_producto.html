@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} — Tienda Online{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <a href="{% url 'productos:lista' %}" class="btn btn-secondary btn-sm" style="margin-bottom: 1.5rem;">← Volver al catálogo</a>
+    
+    <div class="card" style="animation: none;">
+        <h1>{{ producto.nombre }}</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+            <div>
+                <h2>Descripción</h2>
+                <p class="card-text">{{ producto.descripcion }}</p>
+            </div>
+            <div>
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: var(--color-text-secondary);">Precio:</span>
+                    <span class="card-price" style="display: block; margin-top: 0.25rem;">S/. {{ producto.precio }}</span>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: var(--color-text-secondary);">Categoría:</span>
+                    <span class="badge badge-info" style="margin-left: 0.5rem;">{{ producto.categoria.nombre }}</span>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: var(--color-text-secondary);">Estado:</span>
+                    {% if producto.disponible %}
+                        <span class="badge badge-success" style="margin-left: 0.5rem;">Disponible</span>
+                    {% else %}
+                        <span class="badge badge-danger" style="margin-left: 0.5rem;">No disponible</span>
+                    {% endif %}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: var(--color-text-secondary);">Stock:</span>
+                    <span class="{% if producto.stock <= 5 %}stock-low{% else %}stock-ok{% endif %}" style="margin-left: 0.5rem; font-weight: 600;">
+                        {{ producto.stock }} unidades
+                    </span>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <span style="color: var(--color-text-secondary);">Valor inventario:</span>
+                    <span style="margin-left: 0.5rem; font-weight: 600; color: var(--color-secondary);">
+                        S/. {{ producto.valor_inventario }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding-top: 1rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.85rem;">
+            <p>📅 Creado: {{ producto.fecha_creacion|date:"d/m/Y H:i" }}</p>
+            <p>🔄 Actualizado: {{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="btn-group" style="margin-top: 1.5rem;">
+                <a href="{% url 'productos:editar' producto.pk %}" class="btn btn-primary">✏️ Editar</a>
+                <a href="{% url 'productos:eliminar' producto.pk %}" class="btn btn-danger">🗑️ Eliminar</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
